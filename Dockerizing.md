@@ -47,24 +47,28 @@ $ docker run --rm -it <checksum> bash
 ```
 
 ### Get running!
+- Hostname/IPs
+- Service Endpoints
+- Resource quotas
+- Storage
 ```
 $ docker run
 ```
 
-### Memory
+#### Memory
 ```
 # NOTE: minimum is 4m
 $ docker run -m 128m
 ```
 
-### Volumes
+#### Volumes
 ```
 $ docker run -v /local/path:/container/path
 ```
 
-### Keys/Secrets
+#### Keys/Secrets
 
-### Monitoring
+#### Monitoring
 - New Relic
 - Healthcheck
 - Monit
