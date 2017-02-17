@@ -1,4 +1,4 @@
-## Why use Docker?
+# Why use Docker?
 If you've never heard of Docker, no worries. For more detailed information go here: [What is Docker?](https://www.docker.com/what-docker)
 
 - Images
@@ -11,15 +11,15 @@ If you've never heard of Docker, no worries. For more detailed information go he
   - Bluemix Containers, AWS
   - Docker Swarm, Kubernetes
 
-## First things first
+# First things first
 - To install Docker pick your platform from here: [Install Docker](https://www.docker.com/products/overview#/install_the_platform)
 - Image
 - Container
 - Buildtime vs. Runtime
 
-## Case study: break down Swift app
+# Case study: break down Swift app
 
-### Build
+## Build
 Start with least likely to change build instructions; put more likely to change
 instructions towards the end of Dockerfile.
 
@@ -32,21 +32,21 @@ https://docs.docker.com/engine/reference/builder
 - Build arguments for Dockerfile re-use
 - Healthcheck
 
-#### .dockerignore
+### .dockerignore
 
-#### Fetch before build
+### Fetch before build
 
-#### Inheritance
+### Inheritance
 - Parent/Child layer Inheritance
 - ONBUILD
 
-#### Debugging build errors
+### Debugging build errors
 ```
 # NOTE: <checksum> is the last successful image layer
 $ docker run --rm -it <checksum> bash
 ```
 
-### Get running!
+## Run
 - Hostname/IPs
 - Service Endpoints
 - Resource quotas
@@ -55,20 +55,20 @@ $ docker run --rm -it <checksum> bash
 $ docker run
 ```
 
-#### Memory
+### Memory
 ```
 # NOTE: minimum is 4m
 $ docker run -m 128m
 ```
 
-#### Volumes
+### Volumes
 ```
 $ docker run -v /local/path:/container/path
 ```
 
-#### Keys/Secrets
+### Keys/Secrets
 
-#### Monitoring
+### Monitoring
 - New Relic
 - Healthcheck
 - Monit
