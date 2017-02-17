@@ -1,5 +1,3 @@
-# Dockerizing Swift Apps
-
 ## Why use Docker?
 If you've never heard of Docker, no worries. For more detailed information go here: [What is Docker?](https://www.docker.com/what-docker)
 
