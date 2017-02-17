@@ -11,7 +11,7 @@ If you've never heard of Docker, no worries. For more detailed information go he
   - Bluemix Containers, AWS
   - Docker Swarm, Kubernetes
 
-## First things first; simply put
+## First things first
 - To install Docker pick your platform from here: [Install Docker](https://www.docker.com/products/overview#/install_the_platform)
 - Image
 - Container
