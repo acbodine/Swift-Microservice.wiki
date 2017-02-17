@@ -32,27 +32,21 @@ https://docs.docker.com/engine/reference/builder
 - Build arguments for Dockerfile re-use
 - Healthcheck
 
-### .dockerignore
+#### .dockerignore
 
-### Fetch before build
+#### Fetch before build
 
-### Inheritance
+#### Inheritance
 - Parent/Child layer Inheritance
 - ONBUILD
 
-## Run
-- Hostname/IPs
-- Service Endpoints
-- Resource quotas
-- Storage
-
-## Debugging build errors
+#### Debugging build errors
 ```
 # NOTE: <checksum> is the last successful image layer
 $ docker run --rm -it <checksum> bash
 ```
 
-## Get running!
+### Get running!
 ```
 $ docker run
 ```
