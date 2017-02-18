@@ -14,8 +14,8 @@ If you've never heard of Docker, no worries. Check here for more information: [W
   - Validate
 - Run Anywhere
   - Linux, Darwin, Windows
-  - Bluemix Containers, AWS
   - Docker Swarm, Kubernetes
+  - Bluemix Containers, AWS
   - OCI, runc
 
 # First things first
