@@ -1,6 +1,8 @@
 ## Jump to
 [Why use Docker?](https://github.com/acbodine/Swift-Microservice/wiki/Dockerizing#why-use-docker)
+
 [Install Docker](https://github.com/acbodine/Swift-Microservice/wiki/Dockerizing#first-things-first)
+
 [Break down your Swift app](https://github.com/acbodine/Swift-Microservice/wiki/Dockerizing#break-down-your-swift-app)
 
 # Why use Docker?
