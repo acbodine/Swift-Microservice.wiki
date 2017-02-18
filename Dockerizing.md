@@ -1,5 +1,5 @@
 # Why use Docker?
-If you've never heard of Docker, no worries. For more detailed information go here: [What is Docker?](https://www.docker.com/what-docker)
+If you've never heard of Docker, no worries. Check here for more information: [What is Docker?](https://www.docker.com/what-docker)
 
 - Images
   - Share
@@ -13,17 +13,14 @@ If you've never heard of Docker, no worries. For more detailed information go he
 
 # First things first
 - To install Docker pick your platform from here: [Install Docker](https://www.docker.com/products/overview#/install_the_platform)
-- Image
-- Container
-- Buildtime vs. Runtime
 
-# Case study: break down Swift app
+# Break down your Swift app
 
 ## Build
 Start with least likely to change build instructions; put more likely to change
-instructions towards the end of Dockerfile.
+instructions towards the end of Dockerfile. This helps speed up build iterations.
 
-https://docs.docker.com/engine/reference/builder
+For the complete reference of Dockerfile build instructions refer here: [Dockerfile Reference](https://docs.docker.com/engine/reference/builder)
 
 - System dependencies
 - Application source (fetch/unpack/build/compile)
@@ -33,8 +30,18 @@ https://docs.docker.com/engine/reference/builder
 - Healthcheck
 
 #### .dockerignore
+In short, only upload parts of the build context that are necessary.
+
+What is build context?
+> Build context in terms of Docker is everything in the directory that contains your application's Dockerfile.
+> By default Docker will upload everything in that directory as part of the build context.
+
+Dockerfile instructions like `ADD` or `COPY` can take local paths relative to the parent directory of your Dockerfile.
+> Important: you cannot reference paths that are outside of your build context, even with symlinks.
 
 #### Fetch before build
+This serves as a significant build speedup because you fetch your applications Swift dependencies prior to running
+`$ swift build` Otherwise, they will be fetched everytime you need to run a `$ swift build` and if you are making iterative changes to Swift source files, this can add up to significant time.
 
 #### Inheritance
 - Parent/Child layer Inheritance
