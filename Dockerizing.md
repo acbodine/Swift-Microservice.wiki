@@ -14,9 +14,9 @@ If you've never heard of Docker, no worries. Check here for more information: [W
   - Validate
 - Run Anywhere
   - Linux, Darwin, Windows
-  - OCF, OCI, runc
   - Bluemix Containers, AWS
   - Docker Swarm, Kubernetes
+  - OCI, runc
 
 # First things first
 - To install Docker pick your platform from here: [Install Docker](https://www.docker.com/products/overview#/install_the_platform)
@@ -127,25 +127,23 @@ $ docker run --rm -it --entrypoint /bin/bash 898dc1fb8e16
 - Service Endpoints
 - Resource quotas
 - Storage
-```
-$ docker run
-```
 
 #### Memory
 ```
 # NOTE: minimum is 4m
-$ docker run -m 128m
+$ docker run .. -m 128m ..
 ```
 
 #### Volumes
 ```
-$ docker run -v /local/path:/container/path
+$ docker run .. -v /local/path:/container/path ..
 ```
 
 #### Keys/Secrets
+Don't bake them into your container image, layers can be inspected and secrets and passwords can be extracted from these layers. Instead put them in a volume or a volume container and mount them into your container at runtime.
 
 #### Monitoring
-- New Relic
 - Healthcheck
+- New Relic
 - Monit
 - Supervisord
