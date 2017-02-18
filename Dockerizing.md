@@ -19,7 +19,7 @@ If you've never heard of Docker, no worries. Check here for more information: [W
   - OCI, runc
 
 # First things first
-- To install Docker pick your platform from here: [Install Docker](https://www.docker.com/products/overview#/install_the_platform)
+To install Docker pick your platform from here: [Install Docker](https://www.docker.com/products/overview#/install_the_platform)
 
 # Break down your Swift app
 
