@@ -6,7 +6,10 @@
 [Break down your Swift app](https://github.com/acbodine/Swift-Microservice/wiki/Dockerizing#break-down-your-swift-app)
 
 # Why use Docker?
+
 If you've never heard of Docker, no worries. Check here for more information: [What is Docker?](https://www.docker.com/what-docker)
+
+[Docker timeline](https://www.docker.com/company)
 
 - Images
   - Commit
