@@ -86,9 +86,33 @@ There is this neat new Dockerfile instructions called `ONBUILD` which allows you
 > This allows you to delegate instructions that have to run in downstream builds, while allowing downstream overrides
 
 #### Debugging build errors
+Eventually you will write a Dockerfile that fails to build. Sometimes the output from the build is descriptive enough that you can figure out the problem. If you are wondering how to further inspect the failure, here is how:
+
+Let's say your build output looks something like this:
 ```
-# NOTE: <checksum> is the last successful image layer
-$ docker run --rm -it <checksum> bash
+Step 1/14 : FROM ubuntu:16.04
+ ---> f753707788c5
+Step 2/14 : ARG SWIFT_BUILD=swift-3.0.2-release
+ ---> Using cache
+ ---> f13b8ea741d7
+Step 3/14 : ARG SWIFT_SNAPSHOT=swift-3.0.2-RELEASE
+ ---> Using cache
+ ---> 1e6d7821c6b5
+Step 4/14 : ARG SWIFT_OS=ubuntu16.04
+ ---> Using cache
+ ---> 5e448dc9d0cc
+Step 5/14 : ARG SWIFT_OS_DIR=ubuntu1604
+ ---> Using cache
+ ---> ed78b69f9b51
+Step 6/14 : RUN apt-get update  && apt-get install -y     clang     gcc-4.8     git-core     libcurl3     libcurl4-gnutls-dev     libicu-dev     libssl-dev     libxml2     openssh-client     openssl     wget  && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> 898dc1fb8e16
+Step 7/14 : This doesn't work :(
+```
+
+Look for the last successful image layer that was built before the Dockerfile step that failed, in this case `898dc1fb8e16`
+```
+$ docker run --rm -it --entrypoint /bin/bash 898dc1fb8e16
 ```
 
 ## Run
