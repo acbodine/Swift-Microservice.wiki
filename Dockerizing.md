@@ -9,9 +9,9 @@
 If you've never heard of Docker, no worries. Check here for more information: [What is Docker?](https://www.docker.com/what-docker)
 
 - Images
-  - Share
   - Commit
-  - Validate
+  - Share
+  - Write once
 - Run Anywhere
   - Linux, Darwin, Windows
   - Docker Swarm, Kubernetes
