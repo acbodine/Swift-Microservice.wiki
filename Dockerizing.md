@@ -43,9 +43,47 @@ Dockerfile instructions like `ADD` or `COPY` can take local paths relative to th
 This serves as a significant build speedup because you fetch your applications Swift dependencies prior to running
 `$ swift build` Otherwise, they will be fetched everytime you need to run a `$ swift build` and if you are making iterative changes to Swift source files, this can add up to significant time.
 
+```
+COPY Package.swift .
+RUN swift package fetch
+
+# Some other things ... maybe
+
+RUN swift build
+```
+
 #### Inheritance
-- Parent/Child layer Inheritance
-- ONBUILD
+Consider the scenario where you have many Swift services that all run on the same Swift version, and you want to Dockerize all of them.
+
+Instead of copy/pasting the initial 3/4 of your Dockerfile to each service, extract that common 3/4 of the Dockerfile to a base service project.
+
+```
+FROM ubuntu:16.04
+
+# Common Swift instructions like installing system packages, installing swift, etc
+```
+
+```
+$ docker build -t base .
+```
+
+Then each of the Dockerfiles for your Swift services can inherit the base image layers and only be concerned with the service specific build instructions.
+
+```
+FROM base
+
+# Service specific instructions
+
+ENTRYPOINT []
+CMD []
+```
+
+NOTE: This is useful for two reasons:
+- Obviously DRY
+- Smaller overall image storage, because the initial 3/4 of your Dockerfile is re-used for each service
+
+There is this neat new Dockerfile instructions called `ONBUILD` which allows you to defer a build instruction until the image is built for a downstream service.
+> This allows you to delegate instructions that have to run in downstream builds, while allowing downstream overrides
 
 #### Debugging build errors
 ```
