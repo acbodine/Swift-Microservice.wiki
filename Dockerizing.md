@@ -28,7 +28,7 @@ To install Docker pick your platform from here: [Install Docker](https://www.doc
 
 ## Build
 
-[Official Swift Dockerfile](https://hub.docker.com/_/swift)
+[Official Swift Docker Image](https://hub.docker.com/_/swift)
 This isn't working currently, but there is [PR](https://github.com/swiftdocker/docker-swift/pull/62) opened by one of our attendees. Strive to use this moving forward.
 
 Start with least likely to change build instructions; put more likely to change
