@@ -61,8 +61,7 @@ This serves as a significant build speedup because you fetch your applications S
 COPY Package.swift .
 RUN swift package fetch
 
-# Some other things ... maybe
-
+COPY Sources .
 RUN swift build
 ```
 
